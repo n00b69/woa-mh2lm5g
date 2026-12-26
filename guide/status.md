@@ -3,8 +3,8 @@
 ![Windows running on LG V50S ThinQ + LG DualScreen V50S ThinQ](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/mh2lm+dualscreen.png)
 
 - Device: **LG V50S ThinQ (mh2lm5g)**
-- Current **Driver** version: v2612.24
-- Current **UEFI** version: v2612.24
+- Current **Driver** version: v2624.12
+- Current **UEFI** version: v2624.12
 
 
 # Simple status
