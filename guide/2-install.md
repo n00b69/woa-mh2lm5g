@@ -90,10 +90,16 @@ dism /apply-image /ImageFile:path\to\install.esd /index:6 /ApplyDir:X:\
 ### Installing drivers
 > [!important]
 > Before installing the drivers, ensure that Dism has completed the installation first.
-- Unpack the driver archive, then open the `OfflineUpdater.cmd` file.
 
-> If it asks you to enter a letter, enter the drive letter of **WINMH2LM** (which should be **X**), then press enter.
-![offlineupdater](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/guide/images/offlineupdater.png)
+> Extract the drivers somewhere, then replace `path\to\drivers` with the actual path to the drivers folder **where you can see DriverUpdater.exe**
+
+```cmd
+cd path\to\drivers
+```
+
+```cmd
+./DriverUpdater.exe -d .\definitions\Desktop\ARM64\Internal\mh2lm5G.xml -r . -p X:\
+```
 
 ### Create Windows bootloader files
 > If any error shows up, such as "Failure when attempting to copy boot files", open `diskpart` again and assign any new letter to **ESP**, then replace the letter `Y` in the next command with the letter that you just added.
