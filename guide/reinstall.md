@@ -1,77 +1,40 @@
-<img align="right" src="https://github.com/n00b69/woa-mh2lm5g/blob/main/mh2lm5g.png" width="350" alt="Windows 11 running on mh2lm5g">
+# Reinstalling Windows
 
-# Running Windows on the LG V50S
+## Prerequisites
+- [Android Platform Tools](https://developer.android.com/studio/releases/platform-tools)
 
-## Reinstalling Windows
+- [Modified recovery](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/modded-twrp-g8x.img)
 
-### Prerequisites
-- [ADB & Fastboot](https://developer.android.com/studio/releases/platform-tools)
-
-- [Modded TWRP](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/modded-twrp-g8x.img)
-
-### Reboot into fastboot mode
-> If you don't have access to fastboot, use the instructions in the [partitioning guide](1-partition.md) to flash the engineering ABL.
-- With the device turned off, hold the **volume down** button, then plug the cable in.
-
-### Opening CMD as an admin
-> Download **platform-tools** and extract the folder somewhere, then open CMD as an **administrator**.
+### Opening CMD as an administrator
+> Download **platform-tools** and extract the folder somewhere, then open CMD (command prompt, not PowerShell) as an **administrator**.
 >
-> It is recommended to keep this window open and use it throughout the entire guide.
+> Keep this window open and use it throughout the entire guide, do not close it.
 > 
 > Replace `path\to\platform-tools` with the actual path to the platform-tools folder, for example **C:\platform-tools**.
 ```cmd
 cd path\to\platform-tools
 ```
 
-#### Boot into the modded TWRP
-> Replace `path\to\modded-twrp-g8x.img` with the actual path of the provided TWRP image
+### Entering fastboot mode
+- Run `adb reboot bootloader` while booted into Android or a potentially already installed custom recovery.
+or
+- Hold the **volume down** while your device is powered off, then plug a USB cable into it.
+
+### Boot into the modified recovery
+> Replace `path\to\modified-recovery.img` with the actual path to the modified recovery image.
+
+> [!Note]
+> If there are any spaces in your path, put the path between quotation marks (or change the path altogether) like so: `fastboot boot "path with spaces\to\modified-recovery.img"`
 >
-> After booting into TWRP, leave the device on the main screen. You can press the power button to turn the display off, if you want
+> Remember this advice and use it later in the guide if necessary, as it will not be repeated.
+
 ```cmd
-fastboot boot path\to\modded-twrp-g8x.img
+fastboot boot path\to\modified-recovery.img
 ```
 
-### Formatting win and esp partitions
-> This assumes that `win` has partition number **32** and `esp` has partition number **31**.
-> 
-> Make sure this matches your partition table by verifying it with the command `adb shell parted /dev/block/sda p`
+### Formatting the Windows and ESP partitions
 ```cmd
-adb shell mkfs.ntfs -f /dev/block/sda32 -L WINMH2LM5G
-```
-```cmd
-adb shell mkfs.fat -F32 -s1 /dev/block/sda31 -n ESPMH2LM5G
+adb shell format
 ```
 
-## [Next step: Reinstalling Windows](3-install.md)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## [Next step: Reinstalling Windows](/guide/2-install.md)

@@ -1,37 +1,35 @@
-<img align="right" src="https://github.com/n00b69/woa-mh2lm5g/blob/main/mh2lm5g.png" width="350" alt="Windows 11 running on mh2lm5g">
+# Windows on LG V50S ThinQ Introduction
 
-# Running Windows on the LG V50S
-[![telegram](https://img.shields.io/badge/chat-telegram-brightgreen.svg?logo=telegram&style=flat-square)](https://t.me/lgedevices)
-
-## ⚠️ Warning
-We are not responsible for bricked devices, dead LG workers, dead microSD cards, dead pmics, dead ram, dead ics, dead cpus, any LG mischief, dead cats or dogs, nuclear wars or you getting fired because you forgot to reboot to Android for the alarm.
-
-All the files here have been contributed by other users, here you will find a guide with the working files we managed to get. This is a delicate process, do it under your own risk and follow all the steps carefully.
-
-**IF YOU AREN'T COMFORTABLE MODDING YOUR PHONE OR ITS PARTITION TABLE OR YOU ARE PARANOID OF BRICKING YOUR DEVICE CLICK AWAY NOW!!! YOU HAVE BEEN WARNED, YOU ARE ON YOUR OWN IF YOU BRICK YOUR DEVICE!!! AGAIN! YOU HAVE BEEN WARNED!!!**
-
-> [!Important]
-> This guide is for the LG V50S. If you are looking to install Windows on the LG V50, use [this guide](https://github.com/n00b69/woa-flashlmdd) instead.
+![Windows running on LG V50S ThinQ + LG DualScreen G8X ThinQ](https://raw.githubusercontent.com/n00b69/woa-mh2lm/refs/heads/main/mh2lm+dualscreen.png)
 
 
-## Get started
-- [Project status](guide/status.md)
+## A few notes
+> [!NOTE]
+> Welcome! Thanks for being interested in trying out this project. We thought the following notes may interest you first before proceeding further: 
+>
+> We do not commit to future work or potential functionality. Buy the device for what it can offer you today, not tomorrow, or you may regret it later. If you already own a supported device and want to try it, feel free to do so. 
+>
+> If your main purpose of installing Windows on your Android device is gaming, we recommend you to seek out other projects or emulators that might offer a better experience for you.
 
-- [Installation instructions](guide/1-partition.md)
 
-- [Troubleshooting](guide/troubleshooting.md)
+## Terms & Conditions
+- All files and instructions in this guide have been provided and maintained by the device maintainer or a select few trusted individuals, and have been exposed to extensive testing. As a result, they can be considered safe to use.
+
+- While we try to ensure all features listed in the guide are functioning for everyone, we cannot guarantee an equally satisfactory outcome on your personal devices due to factors such as, but not limited to, unoriginal hardware.
+
+- The installation of Windows on your device is a delicate process with several critical steps. While it has gotten a lot easier and safer over the years, we strongly urge you to read every step properly. If you deviate from any step for whatever reason **we will not provide support to you**. Always ask for help (e.g by joining the Telegram chat linked below on this page) if you are unsure about something.
+
+- We're not responsible for bricked devices, missing partitions, dead MicroSD cards, dead PMICs, dead RAM, dead display ICs, dead CPUs, dead cats or dogs, nuclear wars, you missing the birth of your child because you were not able to receive phone calls in Windows, or you getting fired because you forgot to boot back into Android for the alarm.
 
 
-## Miscellaneous
-- [Dualboot setup](guide/dualboot.md)
+[_**Click here to acknowledge that you have a functioning brain and have read & agreed to the Terms & Conditions.**_](guide/pageselection.md)
 
-- [Additional materials](guide/materials.md)
 
-- [Update drivers](guide/update.md)
+## Contact
+Please join [our Telegram group](https://t.me/lgedevices) if you need any assistance!
 
-- [Reinstall instructions](guide/reinstall.md)
 
-- [Uninstall instructions](guide/uninstall.md)
+_**© 2025-2027 M2K Co. Ltd.**_
 
 
 ## Maintainers
@@ -40,12 +38,34 @@ All the files here have been contributed by other users, here you will find a gu
 
 
 ## Contributors
-[<img alt="MollySophia" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/20746884?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/MollySophia)
-[<img alt="Renegade Project Discord Members" src="https://images.weserv.nl/?url=https://cdn.discordapp.com/icons/736563593058713690/68f67bfddf4390b11effc99917b16338.webp?size=256&w=45&fit=cover&mask=circle&maxage=7d" />](https://discord.gg/XXBWfag)
-[<img alt="gus33000" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/3755345?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/gus33000)
+[<img alt="remtrik" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/69907487?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/remtrik)
+[<img alt="N1kroks" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/117468042?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/N1kroks)
 [<img alt="map220v" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/14368485?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/map220v)
-[<img alt="ArturoGC06" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/76574534?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/ArturoGC06)
+[<img alt="halal-beef" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/78730004?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/halal-beef)
+[<img alt="gus33000" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/3755345?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/gus33000)
+[<img alt="MollySophia" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/20746884?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/MollySophia)
+[<img alt="bibarub" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/73599925?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/bibarub)
 [<img alt="n00b69" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/83274506?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/n00b69)
+[<img alt="qaz6750" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/66907230?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/qaz6750)
+[<img alt="sunflower2333" src="https://images.weserv.nl/?url=https://avatars.githubusercontent.com/u/54024877?v=4&w=45&fit=cover&mask=circle&maxage=7d" />](https://github.com/sunflower2333)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

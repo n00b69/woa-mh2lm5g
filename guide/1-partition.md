@@ -1,207 +1,192 @@
-<img align="right" src="https://github.com/n00b69/woa-mh2lm5g/blob/main/mh2lm5g.png" width="350" alt="Windows 11 running on mh2lm5g">
+# Partitioning your LG V50S ThinQ
 
-# Running Windows on the LG V50S
-
-## Partitioning your device
-
-### Prerequisites
+## Prerequisites
 - Unlocked bootloader
 
-- [ADB & Fastboot](https://developer.android.com/studio/releases/platform-tools)
+- Latest stock ROM (recommended)
 
-- [Qfil](https://github.com/n00b69/woa-mh2lm5g/releases/tag/Qfil)
+- [Android Platform Tools](https://developer.android.com/studio/releases/platform-tools)
 
-- [QFILHelper](https://github.com/Beliathal/QFILHelper) Optional, for easier partition backups
+- [Modified recovery](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/modded-twrp-V50S.img)
 
-- [Engineering ABL](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/engabl_ab.bin)
-  
-- [Modded TWRP](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/modded-twrp-g8x.img)
-
-### Notes
-> [!WARNING]  
->  
-> Do not run all commands at once, execute them in order!
+### Opening CMD as an administrator
+> Download **platform-tools** and extract the folder somewhere, then open CMD (command prompt, not PowerShell) as an **administrator**.
 >
-> YOU CAN BREAK YOUR DEVICE WITH THE COMMANDS BELOW IF YOU DO THEM WRONG!!!
->
-> DO NOT REBOOT YOUR PHONE! If you think you made a mistake, ask for help in the [Telegram chat](https://t.me/lgedevices).
-
-### Opening CMD as an admin
-> Download **platform-tools** and extract the folder somewhere, then open CMD as an **administrator**.
->
-> It is recommended to keep this window open and use it throughout the entire guide.
+> Keep this window open and use it throughout the entire guide, do not close it.
 > 
 > Replace `path\to\platform-tools` with the actual path to the platform-tools folder, for example **C:\platform-tools**.
 ```cmd
 cd path\to\platform-tools
 ```
 
-### Backing up partitions
-> If you don't do this and mess something up, you're on your own
+### Entering fastboot mode
+- Run `adb reboot bootloader` while booted into Android or a potentially already installed custom recovery.
+or
+- Hold the **volume down** while your device is powered off, then plug a USB cable into it.
 
-#### Setting up Qfil
-- Open **Qfil**.
-- In "Select Build Type", select **flat build**.
-- In "Select programmer", select the downloaded firehose.
-- In "Configuration", make sure the "Device Type" is set to **UFS**.
+### Boot into the modified recovery
+> Replace `path\to\modified-recovery.img` with the actual path to the modified recovery image.
 
-#### Boot into EDL
-- Open **Device Manager** on your PC
-- With the phone turned off, hold **volume down** + **power**.
-- After the LG logo appears, while still holding **volume down** + **power**, start rapidly pressing the **volume up** button.
-- Keep doing this until you hear a USB connection sound on your PC, or when **Qualcomm HS-USB QDLoader 9008** appears in the **Ports (COM & LPT)** category of Device Manager.
 > [!Note]
-> If the device is called **QUSB_BULK_CID** or has a ⚠️ yellow warning triangle / question mark, and is located in any other category (for example **Other devices**), you need to install EDL drivers first.
-- To install EDL drivers, extract the contents of **QUD.zip** somewhere, right click on **QUSB_BULK_CID**, click on **Update driver** and **Browse my computer for drivers**, then find and select the **QUD** folder.
-
-#### Making sure Qfil works
-- In **Qfil**, make sure the correct port is selected. If it says `No Port Available`, select the **Qualcomm HS-USB QDLoader 9008** port.
-- At the top, select "Tools" > "Partition manager", and click **Ok**.
-> [!Note]
-> If you see a **Download Fail:Sahara Fail** or **Download Fail:FireHose Fail:FHLoader Fail:Process Fail** error, make sure your cable stays connected and reboot to EDL again by holding **volume down** + **power**, then start rapidly pressing the **volume up** button once the LG logo appears.
-- Once you're back in EDL, try opening the Partition manager again.
-- If it still fails, try to repeat the last step a few times. You can also try rebooting your phone and PC.
-
-#### Backing up your partitions
-- In the Partition manager, right click on **abl_a** > **Manage Partition Data** and press **Read Data**.
-- Do the same thing for **ftm**, **fsg**, **fsc**, **modemst1** and **modemst2**.
-- If you want to be on the safe side, you can also use [QFILHelper](https://github.com/Beliathal/QFILHelper) to additionally back up every partition. In this guide we only back up the most critical partitions.
-
-> [!Important]
-> Navigate to `C:\Users\YOURNAME\AppData\Roaming\Qualcomm\QFIL\COMPORT_#\` and rename the backed up partitions one by one as you back them up. Qfil does not name the backups, and if you don't rename them, it'll be impossible to figure out which files are which. You can restore them later with the **Load Image** function.
-
-### Flashing engineering ABL
-> If fastboot works on your phone, you can skip this step
-- In **Qfil**, select Tools > Partition manager, and click **Ok**.
-- Right click on **abl_a** > **Manage Partition Data** and press **Load Image**.
-- Select and flash the **engabl_ab.bin** file.
-- Do the same thing for **abl_b**.
-
-#### Reboot into fastboot mode
-- Reboot your phone by holding **volume down** + **power** until it shows the LG logo, then release the buttons.
-- After it has booted, unplug the cable and power it off.
-- Once the device has turned off, hold the **volume down** button, then plug the cable back in.
-> [!Note]
-> If the phone in device manager is called **Android** and has a ⚠️ yellow warning triangle, you need to install fastboot drivers before you can continue.
-- To install fastboot drivers, extract the contents of **QUD.zip** somewhere, right click on **Android**, click on **Update driver** and **Browse my computer for drivers**, then find and select the **QUD** folder.
-
-#### Boot into the modded TWRP
-> Replace `path\to\modded-twrp-g8x.img` with the actual path of the provided TWRP image
+> If there are any spaces in your path, put the path between quotation marks (or change the path altogether) like so: `fastboot boot "path with spaces\to\modified-recovery.img"`
 >
-> After booting into TWRP, leave the device on the main screen. You can press the power button to turn the display off, if you want
+> Remember this advice and use it later in the guide if necessary, as it will not be repeated.
+
 ```cmd
-fastboot boot path\to\modded-twrp-g8x.img
+fastboot boot path\to\modified-recovery.img
 ```
+
+> [!Note]
+> If fastboot commands are not working (e.g **< waiting for device >** is displayed on the screen), you may need to install / update your USB drivers using [these instructions](troubleshooting.md#device-is-not-recognized-in-fastboot-or-recovery).
+>
+> Use the same steps again if **adb** commands in recovery fail.
 
 ### Backing up your boot image
-> This will back up your boot image in the current directory (which should be the **platform-tools** folder)
->
-> Replug the cable if it says "no devices/emulators found"
+> This will back up your boot image into the currently selected **platform-tools** directory.
 ```cmd
-adb shell "dd if=/dev/block/platform/soc/1d84000.ufshc/by-name/boot$(getprop ro.boot.slot_suffix) of=/tmp/boot.img" && adb pull /tmp/boot.img
+adb pull /dev/block/by-name/boot_a boot.img
 ```
 
-#### Opening a shell
+### Notes
+> [!Warning]
+> In the next few steps your data will be formatted. If you have any important data, back it up now.
+>
+> DO NOT REBOOT YOUR PHONE if you think you made a mistake. Instead, ask for help in the [Telegram chat](https://t.me/lgedevices).
+> 
+> Do not run all commands at once, execute them in order and wait for any lengthy operations to finish before continuing.
+
+### Resizing the partition table
+> By default, the partition limit for Android is too low. This command will increase it to 64 partitions.
+>
+> You will likely be told that you may need to reboot your device, ignore this advice and continue.
+```cmd
+adb shell sgdisk --resize-table 64 /dev/block/sda
+```
+
+### Opening a shell
 ```cmd
 adb shell
 ```
 
-### Preparing for partitioning
-> [!Note]
-> If at any moment in parted you see an error prompting you to type "Yes/No" or "Ignore/Cancel", type `Yes` or `Ignore` depending on the situation to ignore the errors and continue.
->
-> If you see any **udevadm** errors, you can ignore these as well.
+### Opening parted
 ```cmd
 parted /dev/block/sda
 ```
 
-#### Printing the current partition table
-> Parted will print the list of partitions, **userdata** or **grow** should be the last partition in the list
+### Printing the current partition table
+> This will display a list of partitions on your device. 
 ```cmd
 print
-```
+``` 
 
-#### Removing userdata
-> Replace **$** with the number of the **userdata** partition, which should be **30**
+> This list may be complicated to understand, so here is a short example showcasing the **userdata** partition.
+
+Number  Start   End     Size    File system  Name
+
+31      8811MB  512GB   503GB   ext4         userdata
+
+> The first number, in this case **31** is the partition number.
+>
+> The second number, in this case **8811MB**, is the start value of this partition.
+>
+> The third number, in this case **512GB**, is the end value of the partition. It is worth nothing that the end value of a partition should always be identical to the start value of the **next** partition, as to not create unnecessary gaps.
 > 
-> If you have a **grow** partition, remove it as well
+> The fourth number, in this case **503GB**, is the size of the partition. This value can also be obtained by subtracting the **start value** from the **end value**.
+>
+> The fifth field displays the file system of this partition. It is often left blank, usually due to parted not being able to recognize it.
+>
+> The sixth field displays the name of the partition, which should be self explanatory.
+
+### Removing userdata
+> Replace **$** with the number of the **userdata** partition, which should be the last partition in the list.
+> 
+> If there is a partition named **grow** after **userdata**, remove it as well.
 ```cmd
 rm $
 ```
+> If there is an error (like pictured below) asking you if you want to continue, type `yes`.
+![Are you sure you want to continue?](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/guide/images/parted-usedpartition.png)
 
-#### Recreating userdata
-> Replace **17.7GB** with the former start value of **userdata** which we just deleted
+> If there are any `udevadm` errors (like pictured below), ignore them.
+> 
+![udevadm](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/guide/images/parted-udevadm.png)
+
+### Recreating userdata
+> Replace **19.3GB** with the former start value of **userdata** which we just deleted. This value differs per device model, so make sure you grab the actual value from the partition list.
+
+> Replace **70GB** with the end value you want **userdata** to have. In this example your available usable space in Android will be 70GB-19.3GB = **50.7GB**.
+```cmd
+mkpart userdata ext4 19.3GB 70GB
+```
+> If there is an error (like pictured below) complaining about the partition not being properly aligned, type `ignore` to continue.
+![Not properly aligned.](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/guide/images/parted-aligned.png)
+
+### Creating the ESP partition
+> Replace **70GB** with the actual end value of **userdata**.
 >
-> Replace **150GB** with the end value you want **userdata** to have. In this example Android will have 150GB-17.7GB = **132.3GB** of usable storage space.
+> Replace **70.3GB** with the same value, adding **0.3GB** to it.
 ```cmd
-mkpart userdata ext4 17.7GB 150GB
-```
+mkpart esp fat32 70GB 70.3GB
+``` 
 
-#### Creating ESP partition
-> Replace **150GB** with the end value of **userdata**
+### Creating the Windows partition
+> Replace **70.3GB** with the end value of **esp**
 >
-> Replace **150.3GB** with the value you used before, adding **0.3GB** to it
+> The **-0MB** value will result in the Windows partition automatically filling up the rest of your storage. There is no need to change this value.
 ```cmd
-mkpart esp fat32 150GB 150.3GB
-```
+mkpart win ntfs 70.3GB -0MB
+``` 
 
-#### Creating Windows partition
-> Replace **150.3GB** with the end value of **esp**
-```cmd
-mkpart win ntfs 150.3GB 254GB
-```
-
-#### Making ESP bootable
-> Use `print` to see all partitions. Replace "$" with your ESP partition number, which should be 31
+### Making ESP bootable
+> Use `print` to see all partitions again. Replace **$** with the actual number of the **ESP partition**.
 ```cmd
 set $ esp on
-```
+``` 
 
-#### Exit parted
+### Verifying the partitions
+> Use `print` to see all partitions again.
+- Verify that the **userdata** partition is at least **8GB**.
+- Verify that the **esp** partition is at least **250MB** and has the **boot & esp** flags.
+- Verify that the **win** partition is at least **25GB**.
+
+> [!Important]
+> If there are any issues, remove the newly created partitions and try again.
+
+> In the below example, all three partitions are correct.
+![correct partitions](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/guide/images/termux-correctpartitions.png)
+
+> If you continue without ensuring that the partitions are correct, your device may not boot!
+
+### Exit parted
 ```cmd
 quit
+``` 
+
+### Formatting data
+- Format all data in recovery, or Android will likely not boot.
+- ( Go to Wipe > Format data > type yes ) 
+- If this does not work, boot into fastboot using `adb reboot bootloader` and format your data using the `fastboot -w` command.
+
+### Check if Android starts
+- Restart the phone, and see if Android still works.
+
+### Formatting Windows and ESP partitions
+> Boot back into the modified recovery, then run the below command.
+```cmd
+adb shell format
 ```
 
 ### Fixing the GPT
-> If you do not do this, Windows may break your device
+> If you do not do this, Windows may break your device.
 ```cmd
 adb shell fixgpt
 ```
 
-### Formatting win and esp partitions
-> This assumes that `win` has partition number **32** and `esp` has partition number **31**.
-> 
-> Make sure this matches your partition table by verifying it with the command `adb shell parted /dev/block/sda p`
-```cmd
-adb shell mkfs.ntfs -f /dev/block/sda32 -L WINMH2LM5G
-```
-```cmd
-adb shell mkfs.fat -F32 -s1 /dev/block/sda31 -n ESPMH2LM5G
-```
+> [!Note]
+>
+> If your device is not yet rooted, it is advised to do so now (and to create a new **boot.img backup** afterwards).
 
-### Format all data
-- Go to the Wipe menu in your recovery and wipe all data. If this doesn't work, simply reboot your phone.
-
-
-#### Reboot your phone
-> In preparation for the next step
-
-## [Next step: Rooting your phone](2-root.md)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## [Next step: Installing Windows](/guide/2-install.md)
 
 
 

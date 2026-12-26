@@ -1,133 +1,86 @@
-<img align="right" src="https://github.com/n00b69/woa-mh2lm5g/blob/main/mh2lm5g.png" width="350" alt="Windows 11 running on mh2lm5g">
+# Uninstalling Windows
 
-# Running Windows on the LG V50S
+## Prerequisites
+- [Android Platform Tools](https://developer.android.com/studio/releases/platform-tools)
 
-## Uninstalling Windows 
-> There are two methods to uninstall Windows; manually, or by restoring the stock rom. If you are using a custom rom and want to keep this rom, method 2 is recommended.
+- [Modified recovery](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/modded-twrp-g8x.img)
 
-## Method 1: Restoring the stock ROM
 
-### Prerequisites
-- [Stock ROM (.kdz)](https://docs.google.com/spreadsheets/d/10G72--uM5viwszJt8eY0q5PUjC53yzS2jvncdiJPaEk)
+### Switch to Android
+> Or your device will not boot into Android after uninstalling Windows
+- Run the **Switch to Android** or **Android** shortcut on your desktop, or flash a **boot.img** backup in fastboot/recovery.
 
-- [Patched LG Up](https://drive.google.com/file/d/1JkUfZ26-zajXLc-NDQFrOWCbwKDQvIZ/view?usp=sharing)
+### Entering fastboot mode
+- Run `adb reboot bootloader` while booted into Android or a potentially already installed custom recovery.
+or
+- Hold the **volume down** while your device is powered off, then plug a USB cable into it.
 
-### Entering Download Mode
-- While your device is turned off, hold the **volume up** button, then plug in a USB cable that is connected to your PC.
+### Boot into the modified recovery
+- > Delete second part of the first line if only 1 recovery is present (e.g vayu)
+- Download the **modified recovery image**. If there are multiple files available, select the one for your Android version / ROM.
+> Replace `path\to\modified-recovery.img` with the actual path to the modified recovery image.
 
 > [!Note]
-> If Download Mode does not start, you may need to restore the original **abl** file with QFil, which you should have backed up when partitioning your device (located at `C:\Users\YOURNAME\AppData\Roaming\Qualcomm\QFIL\COMPORT_#\`
-
-### Flashing your stock ROM
-- Open **LG Up** while your device is booted into **Download Mode**.
-- Select the stock ROM .kdz & select the `Refurbish` option in **LG Up**, then start flashing.
-- Wait for the process to finish and your device should automatically reboot.
-
-## Finished!
-
-
-### Prerequisites
-- [ADB & Fastboot](https://developer.android.com/studio/releases/platform-tools) 
-  
-- [Modded TWRP](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/modded-twrp-g8x.img) 
-
-### Notes
-> [!WARNING]
-> 
-> Do not run all commands at once, execute them in order!
+> If there are any spaces in your path, put the path between quotation marks (or change the path altogether) like so: `fastboot boot "path with spaces\to\modified-recovery.img"`
 >
-> YOU CAN BREAK YOUR DEVICE WITH THE COMMANDS BELOW IF YOU DO THEM WRONG!!!
->
-> DO NOT REBOOT YOUR PHONE! If you think you made a mistake, ask for help in the [Telegram chat](https://t.me/woahelperchat). 
-
-### Reboot into fastboot mode
-> If you don't have access to fastboot, use the instructions in the [partitioning guide](1-partition.md) to flash the engineering ABL.
-- With the device turned off, hold the **volume down** button, then plug the cable in.
-
-### Opening CMD as an admin
-> Download **platform-tools** and extract the folder somewhere, then open CMD as an **administrator**.
->
-> It is recommended to keep this window open and use it throughout the entire guide.
-> 
-> Replace `path\to\platform-tools` with the actual path to the platform-tools folder, for example **C:\platform-tools**.
+> Remember this advice and use it later in the guide if necessary, as it will not be repeated.
 ```cmd
-cd path\to\platform-tools
-``` 
-
-#### Boot into the modded TWRP
-> Replace `path\to\modded-twrp-g8x.img` with the actual path of the provided TWRP image
->
-> After booting into TWRP, leave the device on the main screen. You can press the power button to turn the display off, if you want
-```cmd
-fastboot boot path\to\modded-twrp-g8x.img
-``` 
-
-#### Unmount data
-> Ignore any possible errors and continue
->
-> Replug the cable if it says "no devices/emulators found"
-```cmd
-adb shell umount /dev/block/by-name/userdata
+fastboot boot path\to\modified-recovery.img
 ```
 
-### Preparing parted
+### Opening a shell
 ```cmd
-adb shell parted /dev/block/sda
+adb shell
+```
+
+### Opening parted
+```cmd
+parted /dev/block/sda
+```
+
+### Printing the current partition table
+> This will display a list of partitions on your device. 
+```cmd
+print
 ``` 
 
-#### Delete Windows Partition
-> Use `print all` to make sure that partition 32 is Windows
+### Delete Windows Partition
+> Use `print` to make sure that partition **28** is `win`
 ```cmd
-rm 32
+rm 28
 ``` 
 
-#### Delete ESP Partition
-> Use `print all` to make sure that partition 31 is ESP
+### Delete ESP Partition
+> Use `print` to make sure that partition **27** is `esp`
 ```cmd
-rm 31
+rm 27
 ``` 
 
-#### Resize userdata Partition
-> Use `print all` to make sure that partition 30 is userdata
+### Resize userdata Partition
+> Use `print` to make sure that partition **26** is `userdata`
 >
 > These are two different commands, run them seperately
 ```cmd
-resizepart 30
+resizepart 26
 ```
 ```cmd
-254GB
+-0MB
 ``` 
 
-#### Exit Parted
+### Exit parted
 ```cmd
 quit
 ``` 
 
-### Format all data
-- Go to the Wipe menu in your recovery and wipe all data. If this doesn't work, simply reboot your phone.
+### Formatting data
+- Format all data in recovery, or Android will likely not boot.
+- ( Go to Wipe > Format data > type yes ) 
+- If this does not work, boot into fastboot using `adb reboot bootloader` and format your data using the `fastboot -w` command.
 
-#### Reboot your phone
-> Once it is booted, it might tell you decryption was unsuccesful and it will ask you to erase all data.
-- Press this button to erase all data.
+### Check if Android starts
+- Restart the phone, and see if Android still works.
 
-## Finished!
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+##### Finished!
 
 
 
