@@ -1,6 +1,6 @@
 # Windows on LG V50S ThinQ Introduction
 
-![Windows running on LG V50S ThinQ + LG DualScreen G8X ThinQ](https://raw.githubusercontent.com/n00b69/woa-mh2lm/refs/heads/main/mh2lm+dualscreen.png)
+![Windows running on LG V50S ThinQ + LG DualScreen G8X ThinQ](https://raw.githubusercontent.com/n00b69/woa-mh2lm5g/refs/heads/main/mh2lm+dualscreen.png)
 
 
 ## A few notes
