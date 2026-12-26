@@ -7,6 +7,9 @@
 
 - [Engineering ABL](https://github.com/n00b69/woa-mh2lm5g/releases/download/Files/engabl_ab.bin)
 
+> [!Note]
+> If you are already familiar with Qfil and have already installed **engineering abl**, you may scroll to the bottom of this page and skip straight to the partitioning guide.
+
 ### Setting up Qfil
 - Open **Qfil**.
 - In "Select Build Type", select **flat build**.
