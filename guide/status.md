@@ -16,7 +16,7 @@
 | 🎆 GPU                 |                                                 | ✅            |
 | 👆 Touch               | 10-point Multi-touch                                                | ✅            |
 | 🪵 USB                 |                                                 | ✅            |
-| 🖥 DisplayPort                 |  Works with certain adapters only             | ✅            |
+| 🖥 DisplayPort                 |               | ✅            |
 | 🗺 DualScreen                 |                                                 | ✅            |
 | 🔌 Charging              |                                    | ✅            |
 | 💾 SD card                 | Windows cannot be installed on an SD card, but SD cards work in Windows | ✅            |
